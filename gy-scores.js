@@ -145,28 +145,9 @@
   }
   window.GY = {
     login: function(){ if(!user) login(); },
-    isSubscriber: function(){
-      if(!sb || !user) return Promise.resolve(false);
-      return sb.rpc('is_subscriber').then(function(r){ return r.data === true; }, function(){ return false; });
-    },
-    plan: function(){
-      if(!sb || !user) return Promise.resolve(null);
-      return sb.rpc('my_plan').then(function(r){ return typeof r.data === 'string' ? r.data : null; }, function(){ return null; });
-    },
-    perks: function(){
-      if(!sb || !user) return Promise.resolve(null);
-      return sb.rpc('my_perks').then(function(r){ return r.data || null; }, function(){ return null; });
-    },
     sbux: function(){
       if(!sb || !user) return Promise.resolve(null);
       return sb.rpc('my_sbux').then(function(r){ return r.data || null; }, function(){ return null; });
-    },
-    isVip: function(game){
-      return window.GY.perks().then(function(p){
-        if(!p || !p.vip) return false;
-        var g = game || GAME;
-        return p.vip.indexOf('*') > -1 || p.vip.indexOf(g) > -1;
-      });
     },
     inventory: function(){
       if(!sb || !user) return Promise.resolve([]);
